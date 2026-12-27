@@ -1,0 +1,33 @@
+name: FPGA RTL verification
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install HDL tools
+        run: sudo apt-get update && sudo apt-get install -y iverilog yosys
+      - name: Compile and simulate
+        run: |
+          set -o pipefail
+          iverilog -g2012 -s tb_fir_stream -o fir_sim fir_stream.sv tb_fir_stream.sv
+          vvp fir_sim | tee simulation.log
+      - name: Synthesize and check netlist
+        run: |
+          set -o pipefail
+          yosys -s synth.ys | tee synthesis.log
+      - name: Independent reference model
+        run: node reference.js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verification-evidence
+          path: |
+            fir_stream.vcd
+            simulation.log
+            synthesis.log
+            fir_stream_netlist.json
+            frequency-response.csv
