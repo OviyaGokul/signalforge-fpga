@@ -1,0 +1,5 @@
+fir_sim
+*.vcd
+*.log
+fir_stream_netlist.json
+

@@ -1,0 +1,11 @@
+read_verilog -sv fir_stream.sv
+hierarchy -check -top fir_stream
+proc
+opt
+check -assert
+stat
+synth -top fir_stream
+check -assert
+stat
+write_json fir_stream_netlist.json
+
