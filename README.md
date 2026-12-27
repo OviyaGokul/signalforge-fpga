@@ -3,7 +3,7 @@
 
 SignalForge implements a configurable, eight-tap symmetric finite impulse response (FIR) filter for streaming sensor and communication data. Its folded datapath uses four multiplication operations rather than eight, without changing the mathematical response for symmetric coefficients.
 
-> Status: AI-assisted RTL engineering portfolio prototype. No FPGA board deployment, physical timing closure, or power measurement is claimed. See Actions for executed simulation and synthesis results.
+> Status: AI-assisted RTL engineering prototype. No FPGA board deployment, physical timing closure, or power measurement is claimed. See Actions for executed simulation and synthesis results.
 
 ## Architecture
 
@@ -55,15 +55,6 @@ The self-checking testbench compares each accepted output against a direct eight
 
 Input transfer occurs on a rising edge when `in_valid && in_ready`; output transfer occurs on `out_valid && out_ready`. Hold input and valid stable until transfer; a blocked output is retained until accepted. Synchronous active-high reset clears history and invalidates output. Inputs are accepted only outside reset. This design does not cross clock domains.
 
-## Interview discussion
-
-- Why signed fixed-point arithmetic needs explicit guard bits.
-- How symmetry trades additions for fewer multiplications.
-- How to insert pipeline stages without violating the ready/valid contract.
-- Why cycle throughput differs from post-route maximum clock frequency.
-- How to map the arithmetic to DSP blocks and perform board-specific timing and power analysis.
-
 ## Extensions
 
 Add a pipelined adder tree and skid buffers, coefficient reload, AXI4-Stream integration, target-specific constraints and physical hardware validation. Generic synthesis reports are not vendor-specific LUT, DSP, timing or power data.
-
